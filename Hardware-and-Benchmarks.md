@@ -35,6 +35,28 @@ bash benchmarks/soak_30m.sh
 
 ---
 
+## Extended Desktop Soak Test (4.26-Hour Docked Run — S26 Ultra)
+
+To validate true multi-hour workstation reliability, a Samsung Galaxy S26 Ultra (16 GB RAM) was docked via USB-C to a 32" external monitor (65W Power Delivery) with Samsung's **Light Performance Profile (70%)** and **80% Battery Protection (USB-C PD Bypass)** enabled. Over **4.26 hours (255.9 minutes / 473 samples)**, the system ran a continuous 4-core `stress-ng` (`matrixprod`) workload inside Debian 13 PRoot without active cooling or root access.
+
+![4.26-Hour Docked Soak Test Telemetry](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/docs/assets/snapdragon_s26u_4h_telemetry.png)
+
+| Metric | Result | Verified Details |
+| :--- | :--- | :--- |
+| **Test Duration / Samples** | `4.26 h` (`15,353 s`) | `473` telemetry points logged at ~32s intervals |
+| **SoC Temperature (Median / Mean)** | **36.0 °C** / `37.6 °C` | Range `31 °C – 75 °C` (`40–55 °C` active 4-core, `36 °C` steady plateau) |
+| **Battery Temperature (Median / Mean)** | **26.7 °C** / `27.2 °C` | Range `25.0 °C – 30.3 °C` (cooler than ambient under continuous load) |
+| **Battery Level Drift** | **0.0 %** (`80% → 80%`) | 100% USB-C Power Delivery bypass confirmed across all valid samples |
+| **RAM Footprint / LMK Events** | **~10.1 GB** / `0 Kills` | Median `10,319 MB` (`9,436–11,542 MB`), zero Android LMK kills |
+| **Raw Telemetry Dataset** | CSV Log | [`benchmarks/results/snapdragon_s26u_4core_4h_docked_light70.csv`](https://github.com/thecbr600/dex-linux-workstation/blob/main/benchmarks/results/snapdragon_s26u_4core_4h_docked_light70.csv) |
+
+### Reproducing the Extended Soak Test
+```bash
+bash benchmarks/scripts/soak_snapdragon_4core.sh
+```
+
+---
+
 ## Empirical Verification: Native Redis Compilation
 
 To prove POSIX compliance, dynamic linking, and multi-core scaling under sustained load, the full **Redis** codebase was compiled directly on-device using standard GNU toolchains.
