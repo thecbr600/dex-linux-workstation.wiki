@@ -73,3 +73,27 @@ BOX64_DYNAREC_STRONGMEM=1 \
 BOX64_DYNAREC_BIGBLOCK=1 \
 wine Game.exe
 ```
+
+## Verified Off-Screen Benchmark (Samsung Galaxy S26 Ultra, 16 GB)
+
+- **Device:** Samsung Galaxy S26 Ultra (16 GB RAM, Android 17, No Root / Knox 0x0)
+- **Environment:** Debian 13 (Trixie, PRoot)
+- **GL_RENDERER:** zink Vulkan 1.4 (Turnip Adreno (TM) 840, Mesa 25.0.7)
+- **Command:** vblank_mode=0 MESA_VK_WSI_PRESENT_MODE=immediate glmark2 --off-screen
+- **glmark2 Score:** **1176**
+
+| Scene | FPS | FrameTime |
+| :--- | :---: | :---: |
+| **pulsar (Peak)** | **2047** | 0.489 ms |
+| **texture (mipmap)** | **1937** | 0.516 ms |
+| **desktop (shadow)** | **1683** | 0.594 ms |
+| **texture (linear)** | **1538** | 0.651 ms |
+| **shading (gouraud)** | **1530** | 0.654 ms |
+| **build (use-vbo=true)** | **1257** | 0.796 ms |
+| **shading (phong)** | **1246** | 0.803 ms |
+| **jellyfish** | **1109** | 0.902 ms |
+| **shadow** | **1001** | 1.000 ms |
+| **refract** | **561** | 1.783 ms |
+| **terrain** | **293** | 3.421 ms |
+
+*Note: Windowed mode caps around ~105 FPS due to X11/PRoot SwapBuffers IPC overhead, while the GPU itself runs unthrottled over Turnip-KGSL.*
