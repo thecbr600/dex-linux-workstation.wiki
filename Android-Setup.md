@@ -40,3 +40,19 @@ adb shell settings put global settings_enable_monitor_phantom_procs false
    curl -fsSL [https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/addon/shortcuts.sh) | bash
    ```
 4. Add the **Termux:Widget** widget to your DeX or phone home screen to launch `DeX Desktop` or `DeX Mobile` with a single tap.
+
+---
+
+## Super / Windows Key on Samsung DeX
+
+By default, Samsung DeX intercepts the hardware Windows/Super key at the OS level before it reaches Linux/XFCE. To pass `Super_L` directly to the XFCE Whisker Menu:
+
+1. **Enable shortcut interception in Termux:X11:**
+   Open **Termux:X11 → Preferences → Keyboard** and enable **Intercept system shortcuts** (and optionally **Prefer scancodes when possible**).
+2. **Grant Accessibility permission:**
+   In Android **Settings → Accessibility → Installed apps → Termux:X11 KeyInterceptor**, toggle the service **On** and tap **Allow** (the shortcut toggle underneath can stay off).
+3. **Restart Termux:X11 once:**
+   Fully swipe away/close the **Termux:X11** app and reopen it so the new Accessibility binding takes effect.
+
+> **Fallback:** If a specific One UI version still captures the bare Super key, you can bind `Ctrl+Esc` to the XFCE menu inside PRoot:
+> `xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Primary>Escape" -n -t string -s "xfce4-popup-whiskermenu"`
