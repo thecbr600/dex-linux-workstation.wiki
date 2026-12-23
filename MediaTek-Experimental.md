@@ -8,7 +8,7 @@
 - **Device:** Samsung Galaxy Tab S10 Ultra (Dimensity 9300+: `cpu0–3` max 2.0 GHz, `cpu4–6` max 2.85 GHz, `cpu7` max 3.4 GHz / Immortalis-G720 MC12)
 - **Environment:** Debian 13 (Trixie) PRoot (`Seccomp: 2`), XFCE4, Termux:X11 (native `2960x1848`), PulseAudio TCP
 - **Graphics Stack (mixed):** OpenGL 4.6 (Compatibility Profile) via Debian stock Zink (`Mesa 25.0.7-2+deb13u1`); Vulkan 1.4.370 via custom PanVK (`Mesa 27.0.0-devel`, `git-f43437501d`, `/usr/local/lib/aarch64-linux-gnu/libvulkan_panfrost.so`, `mali_kbase` CSF backend, 191 device extensions)
-- **Last Updated:** 2026-12-23
+- **Last Updated:** 2026-12-24
 
 ### What Works
 - **Desktop & Audio:** `./desktop` (XFCE / Termux:X11) and PulseAudio (`127.0.0.1:4713`) run reliably at full native resolution.
@@ -41,6 +41,7 @@
 - **Escape One UI `/background` Throttling (Verified):** Open Termux:X11 (~85–90%) and Termux (narrow strip) in Split-Screen and save as a One UI **App-Pair** (optional: Good Lock → MultiStar to hide status/nav bars). Verify in Debian while Termux:X11 has focus via `grep '^Cpus_allowed_list:' /proc/self/status && cat /proc/self/cgroup` → expects `Cpus_allowed_list: 0-7`, `cpuset:/top-app`, `cpu:/top-app`, and `blkio:/`.
 - **Planned True 100% Fullscreen Fix (Unverified — Migration Pending):** Replace F-Droid Termux + default Termux:X11 with GitHub Termux + `termux-x11-sharedUid-release.apk` (requires matching signing keys; F-Droid → GitHub requires clean reinstall/backup). Both apps then share one Android UID so fullscreen Termux:X11 should keep Debian in `/top-app` (`0-7`) without Split-Screen.
 - **Fix Duplicate Vulkan GPU Enumeration (`GPU0` / `GPU1`):** Both `/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json` and `/usr/share/vulkan/icd.d/panfrost_icd.json` resolve to `/usr/local/lib/aarch64-linux-gnu/libvulkan_panfrost.so` via `ldconfig`. Pin the manifest system-wide (survives `apt upgrade`):
+
   ```bash
   echo 'export VK_ICD_FILENAMES=/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json' > /etc/profile.d/panvk-icd.sh
   chmod 644 /etc/profile.d/panvk-icd.sh
@@ -68,6 +69,5 @@ To separate `PanVK` / `mali_kbase` kernel overhead from `PRoot` (`ptrace`) sysca
 
 ### Current Research / Next Steps
 1. Complete the S10 Ultra switch to GitHub Termux + `termux-x11-sharedUid-release.apk` and verify `Cpus_allowed_list: 0-7` + `/top-app` in true 100% fullscreen (updating the Workarounds section once confirmed).
-2. Benchmark PanVK natively in Termux (without PRoot) against Debian PRoot to quantify how much of the `~1.59 ms sys`/frame comes from `ptrace` vs. `mali_kbase`.
-3. Re-check Chromium 156 `exit 256` GPU crash (`--use-angle=vulkan` vs. software fallback) under the `0-7` / single-ICD baseline.
-4. Track newer `mali-panvk` builds for reduced `kbase` CSF submission/sync overhead.
+2. Re-check Chromium 156 `exit 256` GPU crash (`--use-angle=vulkan` vs. software fallback) under the `0-7` / single-ICD baseline.
+3. Track newer `mali-panvk` builds for reduced `kbase` CSF submission/sync overhead.
