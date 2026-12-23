@@ -11,7 +11,7 @@
 ### What Works
 - **Desktop & Audio:** `./desktop` (XFCE / Termux:X11) and PulseAudio (`127.0.0.1:4713`) run reliably at full native resolution.
 - **Driver Detection & Queues:** Zink + PanVK expose OpenGL 4.6 and Vulkan 1.4.370 with 191 device extensions (including `VK_EXT_extended_dynamic_state` 1–3, `VK_EXT_graphics_pipeline_library`, `VK_EXT_robustness2`, `VK_KHR_push_descriptor`, `VK_EXT_vertex_input_dynamic_state`, and `VK_EXT_color_write_enable`). Dawn/WebGPU detects `PanVK-G720-Immortalis MC12`. `KBASE_CSF_DEBUG=1` confirms 3 CSF queues (`group 0`, `queue 0–2`) completing with `error 0x0`.
-- **Real-World Browsing (with `/top-app` workaround):** Chromium starts noticeably faster and renders heavy sites (e.g., Apple, Samsung, BMW) smoothly after escaping One UI's `/background` cgroups.
+- **Real-World Browsing (with `/top-app` workaround):** Chromium starts noticeably faster and renders heavy sites smoothly after escaping One UI's `/background` cgroups.
 
 ### Measured Limits
 - **Previous Baselines (2026-12-21):** `glmark2` windowed (VSync off) `~96–102 FPS` in early scenes; `glmark2 --off-screen` score `211` (`terrain 47 FPS`) / `207` (`terrain 53 FPS`); full `vkmark` (`xcb`, `MESA_VK_WSI_DEBUG=sw`) score `136`.
