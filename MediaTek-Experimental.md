@@ -2,6 +2,8 @@
 
 **Experimental & Unsupported:** Hardware-accelerated Linux-on-Android (unrooted PRoot) on MediaTek Dimensity / Mali-Immortalis GPUs is uncharted territory. There is currently no official support for MediaTek devices, and synthetic 3D performance/stability does not yet match the Snapdragon / Adreno (Turnip) baseline (e.g., Galaxy S26 Ultra). We are actively experimenting with this stack and updating findings here as drivers and workarounds evolve. Please do not open support issues expecting parity with Snapdragon.
 
+![PanVK Benchmark: Native Termux vs. Debian PRoot](https://raw.githubusercontent.com/thecbr600/dex-linux-workstation/main/docs/assets/Benchmark%20Mediatek.jpeg)
+
 ### Reference Hardware & Baseline
 - **Device:** Samsung Galaxy Tab S10 Ultra (Dimensity 9300+: `cpu0–3` max 2.0 GHz, `cpu4–6` max 2.85 GHz, `cpu7` max 3.4 GHz / Immortalis-G720 MC12)
 - **Environment:** Debian 13 (Trixie) PRoot (`Seccomp: 2`), XFCE4, Termux:X11 (native `2960x1848`), PulseAudio TCP
